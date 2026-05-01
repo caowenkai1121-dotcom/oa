@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:flowable="http://flowable.org/bpmn"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             targetNamespace="http://oa.com/process/leave">
+
+    <process id="leave_approval" name="请假审批流程" isExecutable="true">
+        <documentation>请假审批流程，支持多级审批</documentation>
+
+        <!-- 开始节点 -->
+        <startEvent id="start" name="开始"/>
+
+        <!-- 提交申请 -->
+        <userTask id="submit" name="提交申请" flowable:assignee="${startUserId}">
+            <documentation>员工提交请假申请</documentation>
+        </userTask>
+
+        <!-- 部门负责人审批 -->
+        <userTask id="dept_approve" name="部门负责人审批" flowable:candidateUsers="${deptLeaderIds}">
+            <documentation>部门负责人审批请假申请</documentation>
+            <extensionElements>
+                <flowable:taskListener event="create" class="com.oa.flowable.listener.TaskCreateListener"/>
+            </extensionElements>
+        </userTask>
+
+        <!-- 判断请假天数 -->
+        <exclusiveGateway id="days_gateway" name="判断请假天数"/>
+
+        <!-- HR审批（大于3天） -->
+        <userTask id="hr_approve" name="人事审批" flowable:candidateGroups="hr">
+            <documentation>人事审批（请假超过3天）</documentation>
+        </userTask>
+
+        <!-- 总经理审批（大于7天） -->
+        <userTask id="gm_approve" name="总经理审批" flowable:candidateUsers="${gmUserId}">
+            <documentation>总经理审批（请假超过7天）</documentation>
+        </userTask>
+
+        <!-- 抄送 -->
+        <serviceTask id="cc_task" name="抄送通知" flowable:class="com.oa.flowable.service.CcServiceTask">
+            <documentation>抄送相关人员</documentation>
+        </serviceTask>
+
+        <!-- 结束节点 -->
+        <endEvent id="end" name="结束"/>
+
+        <!-- 连线 -->
+        <sequenceFlow id="flow1" sourceRef="start" targetRef="submit"/>
+        <sequenceFlow id="flow2" sourceRef="submit" targetRef="dept_approve"/>
+        <sequenceFlow id="flow3" sourceRef="dept_approve" targetRef="days_gateway"/>
+
+        <!-- 小于等于3天，直接结束 -->
+        <sequenceFlow id="flow4" name="<=3天" sourceRef="days_gateway" targetRef="cc_task">
+            <conditionExpression xsi:type="tFormalExpression">${days &lt;= 3}</conditionExpression>
+        </sequenceFlow>
+
+        <!-- 大于3天，HR审批 -->
+        <sequenceFlow id="flow5" name="3-7天" sourceRef="days_gateway" targetRef="hr_approve">
+            <conditionExpression xsi:type="tFormalExpression">${days &gt; 3 &amp;&amp; days &lt;= 7}</conditionExpression>
+        </sequenceFlow>
+
+        <!-- 大于7天，总经理审批 -->
+        <sequenceFlow id="flow6" name=">7天" sourceRef="days_gateway" targetRef="gm_approve">
+            <conditionExpression xsi:type="tFormalExpression">${days &gt; 7}</conditionExpression>
+        </sequenceFlow>
+
+        <sequenceFlow id="flow7" sourceRef="hr_approve" targetRef="cc_task"/>
+        <sequenceFlow id="flow8" sourceRef="gm_approve" targetRef="cc_task"/>
+        <sequenceFlow id="flow9" sourceRef="cc_task" targetRef="end"/>
+    </process>
+
+    <!-- 图形信息 -->
+    <bpmndi:BPMNDiagram id="BPMNDiagram_leave_approval">
+        <bpmndi:BPMNPlane bpmnElement="leave_approval" id="BPMNPlane_leave_approval">
+            <bpmndi:BPMNShape bpmnElement="start" id="BPMNShape_start">
+                <omgdc:Bounds height="30.0" width="30.0" x="100" y="163"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="submit" id="BPMNShape_submit">
+                <omgdc:Bounds height="60.0" width="100.0" x="180" y="148"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="dept_approve" id="BPMNShape_dept_approve">
+                <omgdc:Bounds height="60.0" width="100.0" x="330" y="148"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="days_gateway" id="BPMNShape_days_gateway">
+                <omgdc:Bounds height="40.0" width="40.0" x="480" y="158"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="hr_approve" id="BPMNShape_hr_approve">
+                <omgdc:Bounds height="60.0" width="100.0" x="570" y="48"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="gm_approve" id="BPMNShape_gm_approve">
+                <omgdc:Bounds height="60.0" width="100.0" x="570" y="248"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="cc_task" id="BPMNShape_cc_task">
+                <omgdc:Bounds height="60.0" width="100.0" x="750" y="148"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape bpmnElement="end" id="BPMNShape_end">
+                <omgdc:Bounds height="30.0" width="30.0" x="900" y="163"/>
+            </bpmndi:BPMNShape>
+        </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+</definitions>

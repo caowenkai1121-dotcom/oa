@@ -1,0 +1,256 @@
+/* 暗色主题样式 */
+html.dark {
+  /* 基础颜色 */
+  --el-bg-color: #141414;
+  --el-bg-color-page: #0a0a0a;
+  --el-bg-color-overlay: #1d1d1d;
+  --el-text-color-primary: #e5eaf3;
+  --el-text-color-regular: #cfd3dc;
+  --el-text-color-secondary: #a3a6ad;
+  --el-text-color-placeholder: #8d9095;
+  --el-text-color-disabled: #6c6e72;
+
+  /* 边框颜色 */
+  --el-border-color: #4c4d4f;
+  --el-border-color-light: #414243;
+  --el-border-color-lighter: #363637;
+  --el-border-color-extra-light: #2b2b2c;
+  --el-border-color-dark: #58585b;
+
+  /* 填充颜色 */
+  --el-fill-color: #303030;
+  --el-fill-color-light: #262727;
+  --el-fill-color-lighter: #1d1d1d;
+  --el-fill-color-blank: #141414;
+
+  /* 阴影 */
+  --el-box-shadow: 0px 12px 32px 4px rgba(0, 0, 0, 0.36), 0px 8px 20px rgba(0, 0, 0, 0.72);
+  --el-box-shadow-light: 0px 0px 12px rgba(0, 0, 0, 0.72);
+  --el-box-shadow-lighter: 0px 0px 6px rgba(0, 0, 0, 0.72);
+
+  /* 卡片背景 */
+  --el-card-bg-color: #1d1d1d;
+
+  /* 表格 */
+  --el-table-bg-color: #141414;
+  --el-table-tr-bg-color: #141414;
+  --el-table-header-bg-color: #1d1d1d;
+  --el-table-row-hover-bg-color: #262727;
+  --el-table-border-color: #363637;
+
+  /* 输入框 */
+  --el-input-bg-color: #141414;
+  --el-input-border-color: #4c4d4f;
+  --el-input-hover-border-color: var(--el-color-primary);
+  --el-input-focus-border-color: var(--el-color-primary);
+
+  /* 选择器 */
+  --el-select-bg-color: #141414;
+  --el-select-border-color: #4c4d4f;
+
+  /* 弹窗 */
+  --el-dialog-bg-color: #1d1d1d;
+
+  /* 菜单 */
+  --el-menu-bg-color: #1d1d1d;
+  --el-menu-text-color: #cfd3dc;
+  --el-menu-hover-bg-color: #262727;
+
+  /* 消息提示 */
+  --el-message-bg-color: #1d1d1d;
+
+  /* 侧边栏 */
+  --sidebar-bg-color: #1d1d1d;
+  --sidebar-text-color: #cfd3dc;
+  --sidebar-active-bg-color: var(--el-color-primary);
+}
+
+/* 全局暗色样式覆盖 */
+html.dark {
+  /* body */
+  body {
+    background-color: var(--el-bg-color-page);
+    color: var(--el-text-color-primary);
+  }
+
+  /* 卡片 */
+  .el-card {
+    background-color: var(--el-card-bg-color);
+    border-color: var(--el-border-color-lighter);
+  }
+
+  /* 表格 */
+  .el-table {
+    background-color: var(--el-table-bg-color);
+
+    th.el-table__cell {
+      background-color: var(--el-table-header-bg-color);
+    }
+
+    tr {
+      background-color: var(--el-table-tr-bg-color);
+
+      &:hover > td.el-table__cell {
+        background-color: var(--el-table-row-hover-bg-color);
+      }
+    }
+
+    --el-table-border-color: var(--el-table-border-color);
+  }
+
+  /* 输入框 */
+  .el-input__wrapper {
+    background-color: var(--el-input-bg-color);
+    box-shadow: 0 0 0 1px var(--el-input-border-color) inset;
+  }
+
+  .el-textarea__inner {
+    background-color: var(--el-input-bg-color);
+    color: var(--el-text-color-primary);
+  }
+
+  /* 选择器 */
+  .el-select-dropdown {
+    background-color: var(--el-bg-color-overlay);
+    border-color: var(--el-border-color-lighter);
+  }
+
+  .el-select-dropdown__item {
+    color: var(--el-text-color-regular);
+
+    &:hover {
+      background-color: var(--el-fill-color-light);
+    }
+
+    &.selected {
+      color: var(--el-color-primary);
+    }
+  }
+
+  /* 弹窗 */
+  .el-dialog {
+    background-color: var(--el-dialog-bg-color);
+  }
+
+  .el-drawer {
+    background-color: var(--el-dialog-bg-color);
+  }
+
+  /* 下拉菜单 */
+  .el-dropdown-menu {
+    background-color: var(--el-bg-color-overlay);
+    border-color: var(--el-border-color-lighter);
+  }
+
+  .el-dropdown-menu__item {
+    color: var(--el-text-color-regular);
+
+    &:hover {
+      background-color: var(--el-fill-color-light);
+      color: var(--el-color-primary);
+    }
+  }
+
+  /* 标签页 */
+  .el-tabs__item {
+    color: var(--el-text-color-secondary);
+
+    &.is-active {
+      color: var(--el-color-primary);
+    }
+  }
+
+  .el-tabs__nav-wrap::after {
+    background-color: var(--el-border-color-lighter);
+  }
+
+  /* 分页 */
+  .el-pagination {
+    --el-pagination-bg-color: var(--el-fill-color);
+    --el-pagination-text-color: var(--el-text-color-regular);
+    --el-pagination-button-bg-color: var(--el-fill-color);
+    --el-pagination-button-color: var(--el-text-color-primary);
+  }
+
+  /* 消息提示 */
+  .el-message {
+    background-color: var(--el-message-bg-color);
+    border-color: var(--el-border-color-lighter);
+  }
+
+  /* 日期选择器 */
+  .el-date-picker,
+  .el-picker-panel {
+    background-color: var(--el-bg-color-overlay);
+    border-color: var(--el-border-color-lighter);
+  }
+
+  /* 树形控件 */
+  .el-tree {
+    background-color: transparent;
+    color: var(--el-text-color-regular);
+  }
+
+  .el-tree-node__content:hover {
+    background-color: var(--el-fill-color-light);
+  }
+
+  /* 日历 */
+  .el-calendar {
+    background-color: var(--el-card-bg-color);
+  }
+
+  .el-calendar-table td {
+    border-color: var(--el-border-color-lighter);
+  }
+
+  .el-calendar-day {
+    color: var(--el-text-color-regular);
+  }
+
+  /* 描述列表 */
+  .el-descriptions {
+    --el-descriptions-item-bordered-label-background: var(--el-fill-color-light);
+  }
+
+  /* 步骤条 */
+  .el-step__title {
+    color: var(--el-text-color-secondary);
+  }
+
+  .el-step__description {
+    color: var(--el-text-color-placeholder);
+  }
+
+  /* 时间线 */
+  .el-timeline-item__wrapper {
+    color: var(--el-text-color-regular);
+  }
+
+  .el-timeline-item__tail {
+    border-left-color: var(--el-border-color);
+  }
+
+  /* 空状态 */
+  .el-empty__description {
+    color: var(--el-text-color-secondary);
+  }
+
+  /* 统计数值 */
+  .el-statistic__head {
+    color: var(--el-text-color-secondary);
+  }
+
+  .el-statistic__content {
+    color: var(--el-text-color-primary);
+  }
+}
+
+/* 暗色模式过渡动画 */
+html {
+  transition: background-color 0.3s, color 0.3s;
+
+  &.dark * {
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  }
+}

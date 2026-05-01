@@ -1,0 +1,266 @@
+// 全局样式
+@use '@/assets/styles/variables' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $text-primary;
+  background-color: $bg-page;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: $text-placeholder;
+  border-radius: 3px;
+
+  &:hover {
+    background-color: $text-secondary;
+  }
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+// 布局相关
+.page-container {
+  padding: $spacing-md;
+  background-color: $bg-white;
+  border-radius: $border-radius-large;
+  box-shadow: $shadow-light;
+  min-height: calc(100vh - #{$header-height} - 40px);
+}
+
+.search-bar {
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  background-color: $bg-base;
+  border-radius: $border-radius-base;
+}
+
+.table-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  background: $bg-white;
+  border-radius: $border-radius-base;
+}
+
+// 状态标签
+.status-tag {
+  &.success {
+    color: $success-color;
+  }
+  &.warning {
+    color: $warning-color;
+  }
+  &.danger {
+    color: $danger-color;
+  }
+  &.info {
+    color: $text-secondary;
+  }
+}
+
+// 卡片样式
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+// 表格操作按钮
+.table-action {
+  .el-button + .el-button {
+    margin-left: 5px;
+  }
+}
+
+// 对话框表单
+.dialog-form {
+  padding-right: 20px;
+}
+
+// 统计卡片
+.stat-card {
+  text-align: center;
+  padding: $spacing-lg;
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: $primary-color;
+    margin-bottom: 10px;
+  }
+
+  .stat-label {
+    font-size: $font-size-base;
+    color: $text-secondary;
+  }
+}
+
+// 首页统计
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// 待办事项
+.todo-list {
+  .todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid $border-lighter;
+    transition: $transition-fast;
+
+    &:hover {
+      background-color: $bg-base;
+      margin: 0 -10px;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .todo-content {
+      flex: 1;
+
+      .todo-title {
+        font-weight: 500;
+        margin-bottom: 5px;
+      }
+
+      .todo-meta {
+        font-size: $font-size-small;
+        color: $text-secondary;
+      }
+    }
+  }
+}
+
+// Element Plus覆盖样式
+.el-card {
+  border: none;
+  border-radius: $border-radius-large;
+  box-shadow: $shadow-light;
+  transition: $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-base;
+  }
+}
+
+.el-button {
+  border-radius: $border-radius-base;
+  font-weight: 500;
+  transition: $transition-fast;
+}
+
+.el-button--primary {
+  background: linear-gradient(135deg, $primary-color 0%, $primary-light 100%);
+  border: none;
+
+  &:hover {
+    background: linear-gradient(135deg, $primary-dark 0%, $primary-color 100%);
+  }
+}
+
+.el-table {
+  border-radius: $border-radius-base;
+  overflow: hidden;
+
+  th.el-table__cell {
+    background-color: $bg-base;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  td.el-table__cell {
+    transition: $transition-fast;
+  }
+
+  .el-table__row:hover td.el-table__cell {
+    background-color: rgba($primary-color, 0.05);
+  }
+}
+
+.el-dialog {
+  border-radius: $border-radius-large;
+  overflow: hidden;
+
+  .el-dialog__header {
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1px solid $border-lighter;
+    margin-right: 0;
+  }
+
+  .el-dialog__body {
+    padding: $spacing-lg;
+  }
+
+  .el-dialog__footer {
+    padding: $spacing-md $spacing-lg;
+    border-top: 1px solid $border-lighter;
+  }
+}
+
+.el-form-item__label {
+  font-weight: 500;
+}
+
+.el-tag {
+  border-radius: $border-radius-round;
+}
+
+.el-pagination {
+  .el-pager li {
+    border-radius: $border-radius-base;
+  }
+}
+
+// 页面过渡动画
+.fade-transform-enter-active,
+.fade-transform-leave-active {
+  transition: all 0.3s;
+}
+
+.fade-transform-enter-from {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(10px);
+}
+

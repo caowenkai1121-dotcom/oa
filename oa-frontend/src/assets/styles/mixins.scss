@@ -1,0 +1,143 @@
+// =============================================
+// OA系统样式混入
+// =============================================
+
+@use 'variables' as *;
+
+// 文本截断
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文本截断
+@mixin text-ellipsis-multi($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Flex居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flex两端对齐
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// 绝对定位铺满
+@mixin absolute-full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+// 卡片样式
+@mixin card-style {
+  background: $bg-white;
+  border-radius: $border-radius-large;
+  box-shadow: $card-shadow;
+  transition: $transition-base;
+
+  &:hover {
+    box-shadow: $card-shadow-hover;
+  }
+}
+
+// 按钮悬停效果
+@mixin button-hover($bg-color, $hover-bg) {
+  background-color: $bg-color;
+  transition: $transition-fast;
+
+  &:hover {
+    background-color: $hover-bg;
+  }
+}
+
+// 表格斑马纹
+@mixin table-stripe {
+  .el-table__row--striped {
+    background-color: $bg-base;
+  }
+}
+
+// 滚动条样式
+@mixin scrollbar-style {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: $text-placeholder;
+    border-radius: 3px;
+
+    &:hover {
+      background-color: $text-secondary;
+    }
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
+
+// 响应式断点
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'phone' {
+    @media (max-width: 576px) {
+      @content;
+    }
+  } @else if $breakpoint == 'tablet' {
+    @media (max-width: 768px) {
+      @content;
+    }
+  } @else if $breakpoint == 'desktop' {
+    @media (max-width: 992px) {
+      @content;
+    }
+  } @else if $breakpoint == 'wide' {
+    @media (max-width: 1200px) {
+      @content;
+    }
+  }
+}
+
+// 页面容器
+@mixin page-container {
+  padding: $spacing-md;
+  min-height: calc(100vh - #{$header-height});
+  background-color: $bg-page;
+}
+
+// 表格操作栏
+@mixin table-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  background: $bg-white;
+  border-radius: $border-radius-base;
+}
+
+// 状态标签
+@mixin status-tag($color) {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: $font-size-small;
+  border-radius: $border-radius-round;
+  background-color: rgba($color, 0.1);
+  color: $color;
+}

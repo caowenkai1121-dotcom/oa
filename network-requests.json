@@ -1,0 +1,5 @@
+[GET] http://localhost:5173/api/auth/info => [200] OK
+[GET] http://localhost:5173/api/auth/menus => [200] OK
+[GET] http://localhost:5173/api/invoice/page?pageNum=1&pageSize=10&invoiceNo=&invoiceCode=&sellerName=&buyerName=&startDate=&endDate=&minAmount=&maxAmount= => [200] OK
+[POST] http://localhost:5173/api/invoice/ocr => [200] OK
+[POST] http://localhost:5173/api/invoice/save => [200] OK

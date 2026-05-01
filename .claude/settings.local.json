@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker ps:*)",
+      "Bash(mvn compile:*)",
+      "Bash(docker exec:*)",
+      "Bash(mvn test:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:8080/actuator/health)",
+      "Bash(curl -s http://localhost:8080/api/health)",
+      "Bash(curl:*)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NDkyMzMzNSwiZXhwIjoxNzc1MDA5NzM1fQ.kA2o8LiLys-9X8IKZhy_lRb7XHatuo69KpRKo4Ar-3o\" __NEW_LINE_b0beefacbf79d66f__ echo \"=== 测试会议室列表 ===\" curl -s http://localhost:8080/api/meeting-room/page -H \"Authorization: Bearer $TOKEN\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NDkyMzMzNSwiZXhwIjoxNzc1MDA5NzM1fQ.kA2o8LiLys-9X8IKZhy_lRb7XHatuo69KpRKo4Ar-3o\" __NEW_LINE_9ef356ee760d45a8__ echo \"=== 测试Flowable流程定义列表 ===\" curl -s http://localhost:8080/api/flowable/process-definitions -H \"Authorization: Bearer $TOKEN\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NDkyMzMzNSwiZXhwIjoxNzc1MDA5NzM1fQ.kA2o8LiLys-9X8IKZhy_lRb7XHatuo69KpRKo4Ar-3o\" __NEW_LINE_e21cdfa7fa777d99__ echo \"=== 测试Flowable流程定义列表 ===\" curl -s http://localhost:8080/api/flowable/process/definition/list -H \"Authorization: Bearer $TOKEN\")",
+      "Bash(taskkill /F /FI \"WINDOWTITLE eq *spring-boot*\")",
+      "Bash(pkill -f \"spring-boot\")",
+      "Bash(tasklist)",
+      "Bash(taskkill /F /IM java.exe)",
+      "Bash(taskkill /F /IM node.exe)",
+      "Bash(taskkill /F /PID 29656)",
+      "Bash(netstat -ano)",
+      "Bash(cmd //c \"taskkill /F /PID 29656\")",
+      "Bash(findstr :8080)",
+      "Bash(findstr :5173)",
+      "Bash(findstr ':8080 :5173')",
+      "Bash(taskkill //F //PID 23088)",
+      "Bash(findstr \"LISTENING\")",
+      "Bash(taskkill //F //PID 38776)"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "oa-frontend",
+  "version": "1.0.0",
+  "description": "企业OA办公系统前端",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@logicflow/core": "^2.1.11",
+    "@logicflow/extension": "^2.1.15",
+    "@tsparticles/slim": "^3.9.1",
+    "@tsparticles/vue3": "^3.0.1",
+    "@vueuse/core": "^10.7.0",
+    "axios": "^1.6.0",
+    "dayjs": "^1.11.10",
+    "echarts": "^5.4.3",
+    "element-plus": "^2.4.2",
+    "mammoth": "^1.12.0",
+    "nprogress": "^0.2.0",
+    "pinia": "^2.1.7",
+    "tsparticles": "^3.9.1",
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.5",
+    "x-data-spreadsheet": "^1.1.9",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.4.0",
+    "less": "^4.6.4",
+    "sass": "^1.69.5",
+    "unplugin-auto-import": "^0.16.7",
+    "unplugin-vue-components": "^0.25.2",
+    "vite": "^4.5.0"
+  }
+}

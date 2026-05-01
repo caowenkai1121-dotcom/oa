@@ -1,0 +1,88 @@
+# ============================================
+# OA 后端 Docker 环境配置
+# ============================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: oa-backend
+
+  datasource:
+    url: jdbc:mysql://etl-mysql-system:3306/oa_system?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  redis:
+    host: etl-redis
+    port: 6379
+    password:
+    database: 0
+    timeout: 10000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.oa.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+    banner: false
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: oa-system-jwt-secret-key-2024-very-long-secret-key-for-security
+  expiration: 86400000
+  header: Authorization
+  prefix: Bearer
+
+file:
+  upload-path: /app/uploads/
+  max-size: 52428800
+
+flowable:
+  check-process-definitions: false
+  async-executor-activate: true
+  database-schema-update: true
+  history-level: full
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.oa: info
+    org.springframework.security: info
